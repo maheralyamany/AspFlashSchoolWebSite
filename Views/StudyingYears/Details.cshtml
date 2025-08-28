@@ -1,0 +1,35 @@
+﻿@model FlashSchoolWebSite.Models.StudyingYear
+
+@{
+    ViewBag.Title = "Details";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Details</h2>
+
+<div>
+    <h4>StudyingYear</h4>
+    <hr />
+    <dl class="dl-horizontal">
+        <dt>
+            @Html.DisplayNameFor(model => model.StudyingYearName)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.StudyingYearName)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.ISCurrentStudyingYear)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.ISCurrentStudyingYear)
+        </dd>
+
+    </dl>
+</div>
+<p>
+    @Html.ActionLink("Edit", "Edit", new { id = Model.ID }) |
+    @Html.ActionLink("Back to List", "Index")
+</p>

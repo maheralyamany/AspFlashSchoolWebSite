@@ -1,0 +1,121 @@
+﻿@model FlashSchoolWebSite.Models.StudentViewModel
+@{
+    ViewBag.Title = Resources.Resource1.Edit;
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<div class="panel panel-primary">
+    <div class="panel-heading">
+        <h3 class="text-center">@ViewBag.Title</h3>
+    </div>
+</div>
+<hr />
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+    <div class="col-md-offset-1 col-md-10 form-horizontal myform">
+        <br />
+        @Html.EditorFor(model => model.Students.ID, new { htmlAttributes = new { @class = "hidden" } })
+        @Html.EditorFor(model => model.Parents.ID, new { htmlAttributes = new { @class = "hidden" } })
+        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+        <div class="form-group">
+            @Html.LabelFor(model => model.Students.StudentName, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.Students.StudentName, new { htmlAttributes = new { @class = "form-control" } })
+                @*<div class="alert alert-danger" id="div-err" style="display:none;text-align:center;">
+                        <span id="span-err"></span>
+                    </div>*@
+                @Html.ValidationMessageFor(model => model.Students.StudentName, "هذا الحقل مطلوب", new { @class = "text-danger" })
+            </div>
+        </div>
+        <div class="form-group">
+            @Html.LabelFor(model => model.Students.GenderID, @FlashSchoolWebSite.Views.Students.Res.Gender, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.DropDownList("GenderID", null, htmlAttributes: new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.Students.GenderID, "", new { @class = "text-danger" })
+            </div>
+        </div>
+        <div class="form-group">
+            @Html.LabelFor(model => model.Students.StudentPhone, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.Students.StudentPhone, new { htmlAttributes = new { @class = "form-control" } })
+            </div>
+        </div>
+        <div class="form-group">
+            @Html.Label("ClassID", @FlashSchoolWebSite.Views.Students.Res.Class, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.DropDownList("ClassID", null, htmlAttributes: new { @class = "form-control" })
+            </div>
+        </div>
+        <div class="form-group">
+            @Html.Label("SubClassID", @FlashSchoolWebSite.Views.Students.Res.SubClass, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.DropDownList("SubClassID", null, htmlAttributes: new { @class = "form-control" })
+            </div>
+        </div>
+        <div class="form-group">
+            <label class="control-label col-md-2"></label>
+            <div class="col-md-10">
+                <input class="hidden" id="ChooseType" name="ChooseType" value="ParentEdit" />
+                <div class="col-md-12">
+                    <label class="radio col-md-4">
+                        <input type="radio" name="inlineRadioOptions" checked="checked" value="false" id="ParentEdit" />@FlashSchoolWebSite.Views.Students.Res.editParentName
+                    </label>
+                    <label class="radio col-md-4">
+                        <input type="radio" name="inlineRadioOptions" value="false" id="ParentExist" />@FlashSchoolWebSite.Views.Students.Res.parentHear
+                    </label>
+                    <label class="radio col-md-4">
+                        <input type="radio" name="inlineRadioOptions" value="false" id="ParentNew" />@FlashSchoolWebSite.Views.Students.Res.addnewParent
+                    </label>
+                </div>
+            </div>
+        </div>
+        <div class="form-group">
+            @Html.LabelFor(model => model.Parents.ParentName, @FlashSchoolWebSite.Views.Students.Res.parentName, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.DropDownList("ParentID", null, htmlAttributes: new { @class = "form-control hidden", @id = "parentlist" })
+                @Html.EditorFor(model => model.Parents.ParentName, new { htmlAttributes = new { @class = "form-control", @id = "parentName" } })
+                @Html.ValidationMessageFor(model => model.Parents.ParentName, "هذا الحقل مطلوب", new { @class = "text-danger" })
+            </div>
+        </div>
+        <div class="form-group">
+            @Html.Label("RelationID", @FlashSchoolWebSite.Views.Students.Res.Relation, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.DropDownList("RelationID", null, htmlAttributes: new { @class = "form-control" })
+            </div>
+        </div>
+        <div class="form-group" id="parentPhoneG">
+            @Html.LabelFor(model => model.Parents.PaPhone, @FlashSchoolWebSite.Views.Students.Res.ParentPhone, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.Parents.PaPhone, new { htmlAttributes = new { @class = "form-control" } })
+            </div>
+        </div>
+        <div class="form-group">
+            <div class="col-md-offset-2 col-md-10">
+                <input id="save" type="submit" value=@Resources.Resource1.Save class="btn btn-success" />
+                @Html.ActionLink(@Resources.Resource1.back, "Index")
+            </div>
+        </div>
+    </div>
+}
+@section scripts{
+    <script>
+        $(function () {
+            $("#ParentNew").click(function () {
+                $('#parentlist').addClass('hidden');
+                $('#parentName').removeClass('hidden');
+                $('#ChooseType').val('ParentNew');
+                $('#parentName').text('');
+            });
+            $("#ParentEdit").click(function () {
+                $('#parentlist').addClass('hidden');
+                $('#parentName').removeClass('hidden');
+                $('#ChooseType').val('ParentEdit');
+            });
+            $("#ParentExist").click(function () {
+                $('#parentlist').removeClass('hidden');
+                $('#parentName').addClass('hidden');
+                $('#ChooseType').val('ParentExist');
+            });
+        });
+    </script>
+}

@@ -1,0 +1,120 @@
+﻿@using FlashSchoolWebSite.Models
+@model IEnumerable<SubClassTeachers>
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<h2>Index</h2>
+
+@{
+    List<int> YearssID = new List<int>();
+    IEnumerable<SubClassTeachers> ClassModel = Model;
+    IEnumerable<SubClassTeachers> SubClassModel = Model;
+    foreach (var item in Model)
+    {
+        if (!YearssID.Contains(item.ClassSubClasses.StudyingYearID))
+        {
+            YearssID.Add(item.ClassSubClasses.StudyingYearID);
+            <div class="panel panel-primary Panel-border-style">
+                <div class="panel-heading">
+                    @if (item.ClassSubClasses.StudyingYear.ISCurrentStudyingYear)
+            {
+                        <h3 class="panel-title">
+                            <label class="text-center" style="width:80%;">@FlashSchoolWebSite.Views.ClassSubClasses.Re.StudyingYearName : @item.ClassSubClasses.StudyingYear.StudyingYearName</label>
+                            <label class="text-left" style="width:18%;font-size: x-small;">@FlashSchoolWebSite.Views.ClassSubClasses.Re.currentYear</label>
+                        </h3>
+                    }
+                    else
+                    {
+                        <h3 class="panel-title text-center">@FlashSchoolWebSite.Views.ClassSubClasses.Re.StudyingYearName : @item.ClassSubClasses.StudyingYear.StudyingYearName</h3>
+    }
+                </div>
+                <div class="panel-body mypanel">
+                    <br />
+                    @{
+                        List<int> TearmID = new List<int>();
+                        List<int> ClassesID = new List<int>();
+                        foreach (var classe in ClassModel.Where(s => s.ClassSubClasses.StudyingYearID == item.ClassSubClasses.StudyingYearID))
+                        {
+                            if (!ClassesID.Contains(classe.ClassSubClasses.ClassID) || !TearmID.Contains(classe.TearmID))
+                            {
+                                TearmID.Add(classe.TearmID);
+                                ClassesID.Add(classe.ClassSubClasses.ClassID);
+                                <div class="panel panel-default" style="border-color: #03a9f4;">
+                                    <div class="panel-heading" style="background-color:#03a9f4;color: #ffffff;border-color: #03a9f4;">
+                                        <h3 class="panel-title">
+                                            <label class="text-center" style="width:80%;">
+                                                @FlashSchoolWebSite.Views.Classes.Resource.className : @classe.ClassSubClasses.Class.ClassName
+                                            </label>
+                                            <label class="text-left" style="width:18%;font-size: x-small;">@FlashSchoolWebSite.Views.ClassSubClasses.Re.Tearm : @classe.Tearm.TearmName</label>
+                                        </h3>
+                                    </div>
+                                    <div class="panel-body mypanel">
+                                        @{
+                                            List<int> SubClassID = new List<int>();
+
+                                            foreach (var subclass in SubClassModel.Where(s => s.ClassSubClasses.ClassID == classe.ClassSubClasses.ClassID))
+                                            {
+                                                if (!SubClassID.Contains(subclass.ClassSubClasses.SubClassID))
+                                                {
+
+                                                    SubClassID.Add(subclass.ClassSubClasses.SubClassID);
+                                                    <div class="panel panel-default" style="border-color: #00bcd4;width: fit-content;">
+                                                        <div class="panel-heading" style="background-color:#00bcd4;color: #ffffff;border-color: #00bcd4;">
+                                                            <h3 class="panel-title">
+                                                                @FlashSchoolWebSite.Views.SubClasses.Re.SubClassName : @subclass.ClassSubClasses.SubClass.SubClassName
+
+                                                            </h3>
+                                                        </div>
+
+                                                    </div>
+                                                    <p>
+                                                        @Html.ActionLink("Create New", "Create",new {id= subclass.ID }, new { @class = "btn btn-success btn-sm" })
+                                                    </p>
+                                                    <table class="table table-bordered">
+                                                        <thead class="table-hover0">
+                                                            <tr class="heading1">
+                                                                <th>
+                                                                    @Html.DisplayNameFor(model => model.Teacher.TeacherName)
+                                                                </th>
+                                                                <th>
+                                                                    @Html.DisplayNameFor(model => model.Cours.CourseNameArabic)
+                                                                </th>
+                                                                <th></th>
+                                                            </tr>
+                                                        </thead>
+                                                        @foreach (var teacherCours in Model.Where(s => s.ClassSubClasses.ClassID == classe.ClassSubClasses.ClassID && s.ClassSubClasses.SubClassID == subclass.ClassSubClasses.SubClassID))
+                                                        {
+                                                            <tbody class="table-hover1">
+                                                                <tr>
+                                                                    <td>
+                                                                        @Html.DisplayFor(modelItem => teacherCours.Teacher.TeacherName)
+                                                                    </td>
+                                                                    <td>
+                                                                        @Html.DisplayFor(modelItem => teacherCours.Cours.CourseNameArabic)
+                                                                    </td>
+                                                                    <td class="text-center">
+                                                                        @Html.ActionLink(Resources.Resource1.Edit, "Edit", new { id = teacherCours.ID }, new { @class = "btn btn-primary btn-sm" })
+                                                                        @Html.ActionLink(Resources.Resource1.delete, "Delete", new { id = teacherCours.ID }, new { @class = "btn btn-danger btn-sm" })
+                                                                    </td>
+                                                                </tr>
+                                                            </tbody>
+                                                        }
+                                                    </table>
+
+
+                                                }
+                                            }
+                                        }
+                                    </div>
+                                </div>
+                                                }
+                                            }
+                    }
+                </div>
+
+            </div>
+                                                }
+                                            }
+
+}

@@ -1,0 +1,51 @@
+﻿@model FlashSchoolWebSite.Models.SubClassTeachers
+
+@{
+    ViewBag.Title = "Details";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Details</h2>
+
+<div>
+    <h4>SubClassTeachers</h4>
+    <hr />
+    <dl class="dl-horizontal">
+        <dt>
+            @Html.DisplayNameFor(model => model.ClassSubClasses.ID)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.ClassSubClasses.ID)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Cours.CourseNameArabic)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Cours.CourseNameArabic)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Teacher.TeacherName)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Teacher.TeacherName)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Tearm.TearmName)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.Tearm.TearmName)
+        </dd>
+
+    </dl>
+</div>
+<p>
+    @Html.ActionLink("Edit", "Edit", new { id = Model.ID }) |
+    @Html.ActionLink("Back to List", "Index")
+</p>

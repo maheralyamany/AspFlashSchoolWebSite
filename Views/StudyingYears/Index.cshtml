@@ -1,0 +1,58 @@
+﻿@model IEnumerable<FlashSchoolWebSite.Models.StudyingYear>
+
+@{
+    ViewBag.Title = FlashSchoolWebSite.Views.StudyingYears.Resource.StudyingYears;
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<div class="panel panel-primary">
+    <div class="panel-heading">
+        <h3 class="text-center">@ViewBag.Title</h3>
+    </div>
+</div>
+        <p>
+            @Html.ActionLink(FlashSchoolWebSite.Views.StudyingYears.Resource.addNews, "Create", null, new { @class = "btn btn-success btn-sm" })
+        </p>
+        <table class="table table-bordered">
+            <thead class="table-hover0">
+                <tr class="heading1">
+                    <th class="col-md-6">
+                        @Html.DisplayNameFor(model => model.StudyingYearName)
+                    </th>
+                    <th class="col-md-4">
+                        @Html.DisplayNameFor(model => model.ISCurrentStudyingYear)
+                    </th>
+                    <th class="col-md-2"></th>
+                </tr>
+            </thead>
+
+            @foreach (var item in Model)
+            {
+                <tbody class="table-hover1">
+                    <tr>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.StudyingYearName)
+                        </td>
+                        <td>
+                            @*@Html.CheckBoxFor(modelItem => item.ISCurrentStudyingYear, new { @value = FlashSchoolWebSite.Views.StudyingYears.Resource.currentYear})
+                                @Html.LabelFor(modelItem => item.ISCurrentStudyingYear)*@
+                            @Html.DisplayFor(modelItem => item.ISCurrentStudyingYear)
+                            @{if (item.ISCurrentStudyingYear)
+                                {
+                                    <span>@FlashSchoolWebSite.Views.StudyingYears.Resource.currentYear</span>
+                                }
+                                else
+                                {
+                                    <span>@FlashSchoolWebSite.Views.StudyingYears.Resource.notcurrentYear</span>
+                                }
+                            }
+                        </td>
+                        <td class="text-center">
+                            @Html.ActionLink(Resources.Resource1.Edit, "Edit", new { id = item.ID }, new { @class = "btn btn-primary btn-sm" })
+                            @Html.ActionLink(Resources.Resource1.delete, "Delete", new { id = item.ID }, new { @class = "btn btn-danger btn-sm" })
+                        </td>
+                    </tr>
+                </tbody>
+                                }
+
+        </table>
+    

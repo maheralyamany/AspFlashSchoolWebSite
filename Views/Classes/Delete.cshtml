@@ -1,0 +1,38 @@
+﻿@model FlashSchoolWebSite.Models.Class
+
+@{
+    ViewBag.Title = @Resources.Resource1.Deletetion;
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<h2 class="col-md-offset-1">@Resources.Resource1.Deletetion</h2>
+<div class="alert alert-danger col-md-offset-1 col-md-10">
+    <h3><span class="glyphicon glyphicon-remove"></span>@Resources.Resource1.deletionConfirmMessage</h3>
+    <hr />
+    <dl class="dl-horizontal">
+        <dt style="font-size:smaller;">
+            @Html.DisplayNameFor(model => model.ClassName)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.ClassName)
+        </dd>
+
+        <dt style="font-size:smaller;">
+            @Html.DisplayNameFor(model => model.SubClassesCount)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.SubClassesCount)
+        </dd>
+
+    </dl>
+
+    @using (Html.BeginForm())
+    {
+        @Html.AntiForgeryToken()
+        <div class="form-actions no-color">
+            <input type="submit" value=@Resources.Resource1.deletionConfirm class="btn btn-danger" />
+            @Html.ActionLink(@Resources.Resource1.back, "Index", "", new { @class = "glyphicon glyphicon-circle-arrow-left btn btn-info" })
+        </div>
+    }
+</div>

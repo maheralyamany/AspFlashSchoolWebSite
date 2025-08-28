@@ -1,0 +1,19 @@
+﻿@using Microsoft.AspNet.Identity
+@using FlashSchoolWebSite.Models;
+@{
+    if (Request.IsAuthenticated)
+    {
+        var db = new ApplicationDbContext();
+        var UserID = User.Identity.GetUserId();
+        var CurrentUser = db.Users.Where(a => a.Id == UserID).SingleOrDefault();
+
+        if (CurrentUser.UserType == "مدير")
+        {
+            @Html.Partial("_AdminPartial")
+                }
+        else if (CurrentUser.UserType == "استاذ")
+        {
+            @Html.Partial("_TeacherPartial")
+                        }
+    }
+}

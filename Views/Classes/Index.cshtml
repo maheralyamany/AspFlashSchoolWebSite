@@ -1,0 +1,48 @@
+﻿@model IEnumerable<FlashSchoolWebSite.Models.Class>
+
+@{
+    ViewBag.Title = FlashSchoolWebSite.Views.Classes.Resource.classes;
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="panel panel-primary">
+    <div class="panel-heading">
+        <h3 class="text-center">@ViewBag.Title</h3>
+    </div>
+</div>
+        <p>
+            @Html.ActionLink(FlashSchoolWebSite.Views.Classes.Resource.addNews, "Create", null, new { @class = "btn btn-success btn-sm" })
+        </p>
+        <table class="table table-bordered">
+            <thead class="table-hover0">
+                <tr class="heading1">
+                    <th class="col-md-6">
+                        @Html.DisplayNameFor(model => model.ClassName)
+                    </th>
+                    <th class="col-md-4">
+                        @Html.DisplayNameFor(model => model.SubClassesCount)
+                    </th>
+                    <th class="col-md-2"></th>
+                </tr>
+            </thead>
+            @foreach (var item in Model)
+            {
+                <tbody class="table-hover1">
+                    <tr>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.ClassName)
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.SubClassesCount)
+                        </td>
+                        <td class="text-center">
+                            @Html.ActionLink(Resources.Resource1.Edit, "Edit", new { id = item.ID }, new { @class = "btn btn-primary btn-sm" })
+                            @*@Html.ActionLink("تفاصيل", "Details", new { id = item.ID }, new { @class = "btn btn-info btn-sm" })*@
+                            @Html.ActionLink(Resources.Resource1.delete, "Delete", new { id = item.ID }, new { @class = "btn btn-danger btn-sm" })
+                        </td>
+                    </tr>
+                </tbody>
+            }
+
+        </table>
+   

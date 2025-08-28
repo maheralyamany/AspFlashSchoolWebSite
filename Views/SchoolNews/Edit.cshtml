@@ -1,0 +1,117 @@
+﻿@model FlashSchoolWebSite.Models.SchoolNews
+
+@{
+    ViewBag.Title = Resources.Resource1.Edit;
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<script src="~/Scripts/ckeditor/ckeditor.js"></script>
+
+<h2 class="col-md-offset-1">@Resources.Resource1.Edit</h2>
+<hr />
+
+
+@using (Html.BeginForm("Edit", "SchoolNews", FormMethod.Post, new { enctype = "multipart/form-data" }))
+{
+    @Html.AntiForgeryToken()
+
+    <div class="col-md-offset-1 col-md-10 form-horizontal myform">
+      
+        <div class="alert alert-danger" id="div-err" style="display:none;text-align:center;margin-top:5px;">
+            <span id="span-err"></span>
+        </div>
+        <hr />
+        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+        <div class="form-group">
+            @Html.LabelFor(model => model.NewsTitle, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.NewsTitle, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.NewsTitle, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.NewsSubject, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.TextAreaFor(model => model.NewsSubject, new { htmlAttributes = new { @class = "form-control", @id = "NewsSubject" } })
+                @Html.ValidationMessageFor(model => model.NewsSubject, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.NewsLogo, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                <input type="file" name="upload" id="jobimg" class="form-control" />
+                @Html.EditorFor(model => model.NewsLogo, new { htmlAttributes = new { @class = "form-control hidden" } })
+                @Html.ValidationMessageFor(model => model.NewsLogo, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-group">
+                @Html.LabelFor(model => model.NewsDate, htmlAttributes: new { @class = "control-label col-md-2" , @id = "datepicker" })
+                <div class="col-md-10">
+                  
+                    @Html.EditorFor(model => model.NewsDate, new { htmlAttributes = new { @class = "form-control" } })
+                    @Html.ValidationMessageFor(model => model.NewsDate, "", new { @class = "text-danger" })
+                </div>
+            </div>
+
+        <div class="form-group hidden">
+            @Html.LabelFor(model => model.StudyingYearID, FlashSchoolWebSite.Views.SchoolNews.Resource.StudyingYear, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.DropDownList("StudyingYearID", null, htmlAttributes: new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.StudyingYearID, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            <div class="col-md-offset-2 col-md-10">
+                <input id="save" type="submit" value=@Resources.Resource1.Edit class="btn btn-success" />
+                @Html.ActionLink(@Resources.Resource1.back, "Index")
+            </div>
+        </div>
+    </div>
+}
+
+@section Scripts {
+    <script>
+         $(function () {
+             $("#save").click(function () {
+                 var bo = false;
+                 document.getElementById("span-err").innerHTML = "";
+                 //check if input is empty
+                 if (document.getElementById("jobimg").value == "") {
+                     $("#span-err").append("* ");
+                     $("#span-err").append("الرجاء اختيار صورة للوظيفة .");
+                     bo = true;
+                 }
+                 if ($("#jobimg").val() != "") {
+                     //Check if the Image extention is valid
+                     var filename = document.getElementById("jobimg").value;
+                     var extentionImg = filename.substr(filename.lastIndexOf('.') + 1);
+                     var validextention = ['gif', 'bmp', 'png', 'jpg', 'GIF', 'BMP', 'PNG', 'JPG'];
+                     if ($.inArray(extentionImg, validextention) == -1) {
+                         if (bo == true) { $("#span-err").append("<br/>"); }
+                         $("#span-err").append("* ");
+                         $("#span-err").append("الرجاء اختيار صورة من نوع(jpg , png , gif , bmp)");
+                         bo = true;
+                     }
+                     //Check if the Image Size is valid (2mb)
+                     var fileSize = document.getElementById("jobimg").files[0].size / 1024 / 1024;
+                     if (fileSize > 1) {
+                         if (bo == true) { $("#span-err").append("<br/>"); }
+                         $("#span-err").append("* ");
+                         $("#span-err").append("الرجاء اختيار صورة حجمها اقل من 2 ميغا بايت");
+                         bo = true;
+                     }
+                     if (bo == true) {
+                         $("#div-err").fadeIn();
+                         return false;
+                     }
+                 }
+             });
+         });
+</script>
+}
+<script>
+    CKEDITOR.replace("NewsSubject");
+</script>

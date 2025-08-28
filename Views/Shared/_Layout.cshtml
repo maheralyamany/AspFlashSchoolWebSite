@@ -1,0 +1,158 @@
+﻿<!DOCTYPE html>
+<html style="position:relative !important;min-height:100% !important;box-sizing: border-box !important;display: block !important;">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewBag.Title</title>
+    @Styles.Render("~/Content/css")
+    @Scripts.Render("~/bundles/modernizr")
+</head>
+<body>
+    <!--Navbar-->
+    <nav class="navbar navbar-default navbar-fixed-top" style="padding-left:3%;padding-right:3%;">
+        <div class="">
+            <div class="navbar-header">
+                <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#navbar" aria-expanded="false" aria-controls="navbar">
+                    <span class="sr-only">Toggle navigation</span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                    <span class="icon-bar"></span>
+                </button>
+                @if (Request.IsAuthenticated)
+                {
+                    <a href="#" id="btn-sidebar-collapse" class="sidebar-toggle" style="padding:20px;"><span class="glyphicon glyphicon-menu-hamburger"></span></a>
+                }
+                @*<a class="navbar-brand" href="~/Home"><img src="~/Images/ic_menu_white.png" /></a>*@
+            </div>
+            <div id="navbar" class="navbar-collapse collapse">
+                <ul class="nav navbar-nav">
+                    @*<li class="text-center"><img src="~/Images/ic_menu_white.png" style="width:35px;;margin-top:5px;"/></li>*@
+                    <li>
+                        <a href="~/Home">
+                            <i class="glyphicon glyphicon-home"></i>  الرئيسية
+                        </a>
+                    </li>
+                    <li>
+                        <a href="~/Home/About">
+                            <i class="glyphicon glyphicon-info-sign"></i>  حول الموقع
+                        </a>
+                    </li>
+                    <li>
+                        <a href="~/Home/Contact">
+                            <i class="glyphicon glyphicon-envelope"></i>  اتصل بنا
+                        </a>
+                    </li>
+                    <li>
+                        @using (Html.BeginForm("Search", "Home", FormMethod.Post))
+                        {
+                            <input type="text" name="searchName" id="searchName" placeholder="ابحث هنا..." />
+                        }
+                    </li>
+                </ul>
+                <!--partial login-->
+                @Html.Partial("_LoginPartial")
+            </div>
+        </div>
+    </nav>
+
+    @if (Request.IsAuthenticated)
+    {
+        <div class="row">
+            <div class="hidden" id="siderb" style="padding:0px;">
+                @Html.Partial("_MainSiderPartial")
+            </div>
+            <div class="col-md-12" id="main-cont">
+                <div class="container myCont" id="subCon" style="margin-bottom:10px;">
+                    <div class="row" style="min-height:320px;">
+                        <div class="content-style col-lg-12">
+                            @RenderBody()
+                            <p style="color:transparent;">.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="container myCont" style="margin-bottom:10px;">
+            <div class="row" style="min-height:320px;">
+                <div class="content-style col-lg-12">
+                    @RenderBody()
+                    <p style="color:transparent;">.</p>
+                </div>
+            </div>
+        </div>
+    }
+    <footer class="myfooter" style="width:100%;background-image: linear-gradient(to bottom, rgb(56, 165, 222) 0%, rgb(217, 237, 247) 100%);">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4">
+                    <h3>
+                        <i class="glyphicon glyphicon-question-sign"></i>
+                        من نحن؟
+                    </h3>
+                    <p>
+                        موقع مع تطبيق اتدروايد يمكنك من ادرة مدرستك عن بعد مع ميزات متابعة ولي الامر لحالة أولاده داخل المدرسة وقدرة المعلم على ادرة فصله عن طريق الجوال مع إمكانية السماح للطالب للحصول على المعلومات التي يريدها , تطبيق يسمح لك التعامل معه on line or off line.
+                    </p>
+                </div>
+                <div class="col-md-4">
+                    @*<h3>
+                            <i class="glyphicon glyphicon-globe"></i>
+                            روابط هامة
+                        </h3>
+                        <ul>
+                            <li><a href="#">وظائف للقطاع العام</a></li>
+                            <li><a href="#">وظائف للقطاع الخاص</a></li>
+                            <li><a href="#">وظائف خارج البلاد </a></li>
+                            <li><a href="#">وظائف متنوعة</a></li>
+                        </ul>*@
+                </div>
+                <div class="col-md-4">
+                    <h3>
+                        <i class="glyphicon glyphicon-envelope"></i>  تواصل معنا
+                    </h3>
+                    <ul>
+                        <li><a href="#">صفحتنا على الفيسبوك</a></li>
+                        <li><a href="#">تابعنا على تويتر</a></li>
+                        <li><a href="#">شاهدنا على يوتيوب</a></li>
+                        <li><a href="#">اترك لنا رساله</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="subfooter">
+            <span>&copy;@DateTime.Now.Year</span>
+        </div>
+    </footer>
+    @Scripts.Render("~/bundles/jquery")
+    @Scripts.Render("~/bundles/bootstrap")
+    @RenderSection("scripts", required: false)
+    <script>
+        $(function () {
+            var clickedBu = function () {
+                var $sideb = $('#siderb');
+                var $mainC = $('#main-cont');
+                var $subc = $('#subCon');
+                if ($sideb.hasClass('col-md-2')) {
+                    //$sideb.fadeOut('slow');
+                    $sideb.removeClass('col-md-2');
+                    $sideb.addClass('hidden');
+                    $mainC.removeClass('col-md-10');
+                    $mainC.addClass('col-md-12');
+                    $subc.addClass('container');
+                }
+                else if ($sideb.hasClass('hidden')) {
+                    $sideb.removeClass('hidden');
+                    //$sideb.fadeIn('slow');
+                    $sideb.addClass('col-md-2');
+                    $mainC.removeClass('col-md-12');
+                    $subc.removeClass('container');
+                    $mainC.addClass('col-md-10');
+                }
+            }
+            $("#btn-sidebar-collapse").click(clickedBu);
+        });
+    </script>
+</body>
+</html>

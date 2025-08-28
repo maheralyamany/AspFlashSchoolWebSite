@@ -1,0 +1,35 @@
+﻿@model FlashSchoolWebSite.Models.Cours
+
+@{
+    ViewBag.Title = "Details";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Details</h2>
+
+<div>
+    <h4>Cours</h4>
+    <hr />
+    <dl class="dl-horizontal">
+        <dt>
+            @Html.DisplayNameFor(model => model.CourseNameArabic)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.CourseNameArabic)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.CourseNameEnglish)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.CourseNameEnglish)
+        </dd>
+
+    </dl>
+</div>
+<p>
+    @Html.ActionLink("Edit", "Edit", new { id = Model.ID }) |
+    @Html.ActionLink("Back to List", "Index")
+</p>

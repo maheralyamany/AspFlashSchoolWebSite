@@ -1,0 +1,57 @@
+﻿@model IEnumerable<FlashSchoolWebSite.Models.SchoolNews>
+@{
+    ViewBag.Title = FlashSchoolWebSite.Views.SchoolNews.Resource.news;
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<div class="panel panel-primary">
+    <div class="panel-heading">
+        <h3 class="text-center">@ViewBag.Title</h3>
+    </div>
+</div>
+<p>
+    @Html.ActionLink(FlashSchoolWebSite.Views.SchoolNews.Resource.addNews, "Create", null, new { @class = "btn btn-success btn-sm" })
+</p>
+
+        <table class="table table-bordered">
+            <thead class="table-hover0">
+                <tr class="heading1">
+                    <th class="col-md-3">
+                        @Html.DisplayNameFor(model => model.NewsTitle)
+                    </th>
+                    <th class="col-md-5">
+                        @Html.DisplayNameFor(model => model.NewsSubject)
+                    </th>
+                    <th class="col-md-1">
+                        @Html.DisplayNameFor(model => model.NewsLogo)
+                    </th>
+                    <th class="col-md-1">
+                        @Html.DisplayNameFor(model => model.NewsDate)
+                    </th>
+                    <th class="col-md-2"></th>
+                </tr>
+            </thead>
+            @foreach (var item in Model)
+            {
+                <tbody class="table-hover1">
+                    <tr>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.NewsTitle)
+                        </td>
+                        <td>
+                            @Html.Raw(HttpUtility.HtmlDecode(@Html.DisplayFor(modelItem => item.NewsSubject).ToString()))
+                        </td>
+                        <td>
+                            <img src="~/Uploads/@Html.DisplayFor(modelItem => item.NewsLogo)" class="thumbnail" style="width:100%;height:80px;" />
+                        </td>
+                        <td>
+                            @Html.DisplayFor(modelItem => item.NewsDate)
+                        </td>
+                        <td class="text-center">
+                            @Html.ActionLink(Resources.Resource1.Edit, "Edit", new { id = item.ID }, new { @class = "btn btn-primary btn-sm" })
+                            @Html.ActionLink(Resources.Resource1.delete, "Delete", new { id = item.ID }, new { @class = "btn btn-danger btn-sm" })
+                        </td>
+                    </tr>
+                </tbody>
+            }
+        </table>
+   

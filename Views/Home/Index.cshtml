@@ -1,0 +1,25 @@
+﻿@model IEnumerable<FlashSchoolWebSite.Models.SchoolNews>
+@{
+    ViewBag.Title = "الاخبـــــــار";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<h1 class="text-center">@FlashSchoolWebSite.Views.SchoolNews.Resource.news</h1>
+@{
+    foreach (var item in Model)
+    {
+        <div class="panel panel-primary">
+            <div class="panel-heading">
+             <h3><span>عنوان الخبر:</span> <span class="text-center">@Html.DisplayFor(modelItem => item.NewsTitle)</span> </h3>  
+            </div>
+            <div class="panel-body">
+                <div class="text-center">
+                    <img class="img-thumbnail" style="max-height:200px;" src="~/Uploads/@item.NewsLogo" />
+                </div>
+                <h5 class="maxH">
+                    @Html.Raw(@HttpUtility.HtmlDecode(@Html.DisplayFor(modelItem => item.NewsSubject).ToString()))
+                </h5>
+                <h6>@Html.DisplayFor(modelItem => item.NewsDate)</h6>
+            </div>
+        </div>
+    }
+}

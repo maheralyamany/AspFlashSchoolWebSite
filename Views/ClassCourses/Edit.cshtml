@@ -1,0 +1,40 @@
+﻿@model FlashSchoolWebSite.Models.ClassCourse
+@{
+    ViewBag.Title = Resources.Resource1.Edit;
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2 class="col-md-offset-1">@ViewBag.Title</h2>
+<hr />
+@using (Html.BeginForm())
+{
+    @Html.AntiForgeryToken()
+    <div class="col-md-offset-1 col-md-10 form-horizontal myform">
+        <hr />
+        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+        @Html.HiddenFor(model => model.ID)
+
+       
+        <div class="form-group">
+            @Html.LabelFor(model => model.ClassID, FlashSchoolWebSite.Views.ClassCourses.Resource.Theclass, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.DropDownList("ClassID", null, htmlAttributes: new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.ClassID, "", new { @class = "text-danger" })
+            </div>
+        </div>
+        <div class="form-group">
+            @Html.LabelFor(model => model.CourseID, FlashSchoolWebSite.Views.ClassCourses.Resource.courseName, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.DropDownList("CourseID", null, htmlAttributes: new { @class = "form-control" })
+                @Html.ValidationMessageFor(model => model.CourseID, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            <div class="col-md-offset-2 col-md-10">
+                <input id="save" type="submit" value=@Resources.Resource1.Edit class="btn btn-success" />
+                @Html.ActionLink(@Resources.Resource1.back, "Index")
+            </div>
+        </div>
+    </div>
+}

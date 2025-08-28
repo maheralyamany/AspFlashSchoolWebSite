@@ -1,0 +1,59 @@
+﻿@model FlashSchoolWebSite.Models.SchoolNews
+
+@{
+    ViewBag.Title = "Details";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Details</h2>
+
+<div>
+    <h4>SchoolNews</h4>
+    <hr />
+    <dl class="dl-horizontal">
+        <dt>
+            @Html.DisplayNameFor(model => model.StudyingYear.StudyingYearName)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.StudyingYear.StudyingYearName)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.NewsTitle)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.NewsTitle)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.NewsSubject)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.NewsSubject)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.NewsLogo)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.NewsLogo)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.NewsDate)
+        </dt>
+
+        <dd>
+            @Html.DisplayFor(model => model.NewsDate)
+        </dd>
+
+    </dl>
+</div>
+<p>
+    @Html.ActionLink("Edit", "Edit", new { id = Model.ID }) |
+    @Html.ActionLink("Back to List", "Index")
+</p>

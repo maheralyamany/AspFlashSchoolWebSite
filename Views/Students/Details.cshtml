@@ -1,0 +1,87 @@
+﻿@model FlashSchoolWebSite.Models.StudentViewModel
+
+@{
+    ViewBag.Title = Resources.Resource1.details;
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="panel panel-primary">
+    <div class="panel-heading" >
+        <h3 style="text-align:center;">
+            <label>@Html.DisplayNameFor(model => model.Students.StudentName)</label> <label>  :  </label><label>@Html.DisplayFor(model => model.Students.StudentName)</label>
+        </h3>
+    </div>
+    <div class="panel-body">
+
+        <div class="row">
+            <div class="col-md-6">
+
+                <dl class="dl-horizontal">
+
+
+
+                    <dt>
+                        @Html.DisplayName(@FlashSchoolWebSite.Views.Students.Res.Gender)
+                    </dt>
+
+                    <dd>
+                        @ViewBag.GenderName
+                    </dd>
+                    <dt>
+                        @Html.DisplayNameFor(model => model.Students.StudentPhone)
+                    </dt>
+
+                    <dd>
+                        @Html.DisplayFor(model => model.Students.StudentPhone)
+                    </dd>
+                    <dt>
+                        @Html.DisplayName(@FlashSchoolWebSite.Views.Students.Res.Class)
+                    </dt>
+
+                    <dd>
+                        @ViewBag.ClassName
+                    </dd>
+                    <dt>
+                        @Html.DisplayName(@FlashSchoolWebSite.Views.Students.Res.SubClass)
+                    </dt>
+
+                    <dd>
+                        @ViewBag.SubClassName
+                    </dd>
+
+                </dl>
+            </div>
+            <div class="col-md-6">
+
+                <dl class="dl-horizontal">
+                    <dt>
+                        @Html.DisplayNameFor(model => model.Parents.ParentName)
+                    </dt>
+
+                    <dd>
+                        @Html.DisplayFor(model => model.Parents.ParentName)
+                    </dd>
+                    <dt>
+                        @FlashSchoolWebSite.Views.Students.Res.Relation
+                    </dt>
+
+                    <dd>
+                        @ViewBag.RelationTypeName
+                    </dd>
+                    <dt>
+                        @Html.DisplayNameFor(model => model.Parents.PaPhone)
+                    </dt>
+
+                    <dd>
+                        @Html.DisplayFor(model => model.Parents.PaPhone)
+                    </dd>
+                </dl>
+            </div>
+        </div>
+        <div style="text-align:center;">
+            @Html.ActionLink(Resources.Resource1.Edit, "Edit", new { id = Model.Students.ID }, new { @class = "btn btn-primary btn-sm" })
+            @Html.ActionLink(@Resources.Resource1.back, "Index")
+           
+        </div>
+    </div>
+</div>
